@@ -1,0 +1,110 @@
+data_path: data/kde_country_geo_keywords/kde_country_geo_keywords_2026.csv
+geonames_path: data/allCountries.txt
+geonames_cache_path: data/geonames_features.csv
+osm_cache_path: data/osm_features.csv
+tweets_test_path: data/tweets_test.csv
+max_geonames_rows: 120000
+min_city_population: 50000
+max_cities_per_country: 25
+max_landmarks_per_country: 20
+use_osm_features: true
+max_osm_rows: 200000
+max_osm_features_per_country: 500
+lambda_value: 0.20
+scop_delta_km: 750.0
+scop_top_bigrams: 25
+scop_min_bigram_docs: 2
+base_bandwidth_km: 1500.0
+include_context_terms: false
+test_size: 0.20
+random_seed: 42
+context_vector_dim: 64
+contextual_weight: 0.25
+ner_weight: 0.20
+common_term_penalty: 0.15
+exact_phrase_boost: 3.0
+smoothing_epsilon: 0.001
+bandwidth_scaling: linear
+bandwidth_alpha: 1.5
+prediction_combination: sum
+scop_selection_mode: top_k
+scop_monte_carlo_samples: 99
+scop_confidence: 0.95
+embedding_backend: hashed
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+ner_backend: gazetteer
+spacy_model: en_core_web_sm
+stopwords: a|an|and|around|at|by|for|from|in|near|of|on|or|the|to|with|old|new|town|city|place|area|road|street|today|tonight|here
+entity_prior_weights:
+  country: 1.35
+  country_code: 1.20
+  city: 1.80
+  capital: 1.90
+  landmark: 1.75
+  admin_area: 1.45
+  region: 1.10
+  subregion: 1.15
+  cultural_context: 0.72
+  environment_context: 0.62
+  country_context: 0.58
+  context: 0.85
+weak_label_confidence:
+  country_name: 1.00
+  country_name_iso: 1.00
+  official_name: 0.98
+  native_name: 0.95
+  iso2: 1.00
+  iso3: 1.00
+  capital: 0.98
+  city_keywords: 0.92
+  admin_area_keywords: 0.86
+  landmark_keywords: 0.82
+  food_specialty_keywords: 0.62
+  weather_profile: 0.54
+  weather_keywords: 0.54
+  region: 0.50
+  subregion: 0.58
+  currencies: 0.42
+  languages: 0.38
+  geonames_city: 0.94
+  geonames_landmark: 0.88
+  osm_city: 0.95
+  osm_landmark: 0.93
+  osm_admin_area: 0.90
+  osm_station: 0.91
+  osm_street: 0.88
+query_type_weights:
+  city:
+    exact: 1.65
+    kde: 0.90
+    city: 1.35
+    landmark: 1.15
+    admin_area: 1.05
+  landmark:
+    exact: 1.85
+    kde: 0.85
+    city: 1.05
+    landmark: 1.45
+    admin_area: 1.05
+  admin_area:
+    exact: 1.45
+    kde: 0.95
+    city: 1.05
+    landmark: 1.05
+    admin_area: 1.30
+  food:
+    exact: 0.85
+    kde: 1.15
+    cultural_context: 1.30
+  weather:
+    exact: 0.75
+    kde: 1.20
+    environment_context: 1.35
+  country:
+    exact: 1.10
+    kde: 1.05
+    country: 1.25
+    country_code: 1.15
+  general:
+    exact: 1.00
+    kde: 1.00
